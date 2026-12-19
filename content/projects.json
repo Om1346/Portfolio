@@ -1,0 +1,44 @@
+{
+  "_note": "Source of truth for Door 2 (My real projects). Facts only as given by Om. Do not embellish.",
+  "completed": [
+    {
+      "id": "ideal-engineers",
+      "name": "Ideal Engineers",
+      "summary": "A stunning animated website I built for Ideal Engineers, a fabrication brand.",
+      "kind": "Animated website for a client brand",
+      "image": "/projects/ideal-engineers.webp",
+      "replaces": "Steel Craft (old v1 name)"
+    },
+    {
+      "id": "aerox",
+      "name": "AEROX Helmets",
+      "summary": "An animated website I built for AEROX, a local helmet brand.",
+      "kind": "Animated website for a client brand",
+      "image": "/projects/aerox.webp",
+      "warning": "Om built the WEBSITE, not the helmet. Never describe this as hardware or a smart helmet."
+    },
+    {
+      "id": "mia-ai",
+      "name": "MIA AI",
+      "summary": "A personal AI assistant I built for myself.",
+      "kind": "Personal AI assistant",
+      "image": "/projects/mia-ai.webp"
+    }
+  ],
+  "ongoing": [
+    {
+      "id": "lument",
+      "name": "Lument",
+      "summary": "An animated website for a clothing brand.",
+      "kind": "Animated website for a client brand",
+      "image": "/projects/lument.webp"
+    },
+    {
+      "id": "quantix-ai",
+      "name": "Quantix AI",
+      "summary": "An AI bot that helps people with the stock market. It works like a broker with 25+ years of experience and helps users invest legally.",
+      "kind": "AI assistant for equity research",
+      "image": "/projects/quantix-ai.webp"
+    }
+  ]
+}

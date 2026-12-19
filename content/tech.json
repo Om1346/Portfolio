@@ -1,0 +1,84 @@
+{
+  "_note": "Source of truth for Door 1 (My tech knowledge). Facts only as given by Om. No invented metrics, years of experience, or tools not listed here.",
+  "about": "Student, programmer and AI/ML developer with a strong interest in building practical, real-world technology products.",
+  "currentFocus": {
+    "title": "Animated frontend development",
+    "items": [
+      "Animated frontend development",
+      "Modern UI/UX",
+      "GSAP",
+      "Interactive web experiences",
+      "Creative frontend engineering"
+    ]
+  },
+  "vibeCoding": {
+    "title": "Vibe coding",
+    "summary": "Using AI coding agents to rapidly prototype, build, experiment and ship applications."
+  },
+  "aiml": {
+    "title": "AI/ML knowledge",
+    "groups": [
+      {
+        "name": "Machine learning foundations",
+        "items": [
+          "Machine Learning (ML)",
+          "Deep Learning (DL)",
+          "Natural Language Processing (NLP)"
+        ]
+      },
+      {
+        "name": "Frameworks",
+        "items": [
+          "TensorFlow",
+          "PyTorch"
+        ]
+      },
+      {
+        "name": "Retrieval-Augmented Generation",
+        "items": [
+          "RAG",
+          "Advanced RAG concepts",
+          "RAG evaluation"
+        ]
+      },
+      {
+        "name": "LLM systems",
+        "items": [
+          "LLMs",
+          "Embeddings",
+          "Vector databases",
+          "Semantic search",
+          "AI pipelines"
+        ]
+      },
+      {
+        "name": "Agents and automation",
+        "items": [
+          "AI agents",
+          "Automation",
+          "LLM-powered applications"
+        ]
+      }
+    ]
+  },
+  "approach": "Hands-on: experimenting with AI architectures and building projects rather than only studying theory.",
+  "whyVibeCoding": {
+    "_note": "Written from Om's stated facts and approved by Om as final copy (2026-12-19).",
+    "title": "Why I chose vibe coding",
+    "statement": "I want to build things people actually use. Working with AI coding agents gets me from an idea to a working product faster, so more of my time goes into what matters: how it looks, how it moves and whether it really works.",
+    "reasons": [
+      {
+        "title": "Ideas turn into prototypes fast",
+        "text": "I can try an idea, see it running and change direction early, instead of spending days on setup and boilerplate."
+      },
+      {
+        "title": "I learn by building",
+        "text": "Every project teaches me something theory alone would not. Shipping real work is how I get better."
+      },
+      {
+        "title": "The agent writes code, I make the calls",
+        "text": "I decide the design, the motion and the structure, and I check what the agent produces. The judgement stays mine."
+      }
+    ]
+  }
+}

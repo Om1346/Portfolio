@@ -1,0 +1,31 @@
+{
+  "_note": "Source of truth for Door 3 (My contact information). Only channels Om approved for public display.",
+  "location": "India",
+  "channels": [
+    {
+      "id": "email",
+      "label": "Email",
+      "value": "omkasar.0109@gmail.com",
+      "href": "mailto:omkasar.0109@gmail.com"
+    },
+    {
+      "id": "phone",
+      "label": "Phone",
+      "value": "+91 73851 12190",
+      "href": "tel:+917385112190"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "value": "github.com/Om1346",
+      "href": "https://github.com/Om1346"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "value": null,
+      "href": null,
+      "pending": "Om will provide the URL later. Hide this card until filled."
+    }
+  ]
+}
