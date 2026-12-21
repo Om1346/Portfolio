@@ -18,7 +18,7 @@ export const quality = () => {
   const mobile = isCoarsePointer() || window.innerWidth < 768;
   return {
     mobile,
-    dpr: (mobile ? [1, 1.5] : [1, 1.75]) as [number, number],
+    dpr: (mobile ? [1, 1.25] : [1, 1.75]) as [number, number],
     dust: mobile ? 220 : 480,
     woodRes: mobile ? 512 : 1024,
   };

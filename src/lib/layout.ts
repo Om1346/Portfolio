@@ -82,8 +82,9 @@ export function roomPoses(room: RoomId, count: number, aspect: number, cardHeigh
 }
 
 /** Midpoint marker position between two card groups (used for the "Ongoing" label). */
-export function markerBetween(a: CardPose, b: CardPose) {
-  return a.pos.clone().lerp(b.pos, 0.62).add(new THREE.Vector3(0, 0.55, 0));
+export function markerBetween(a: CardPose, b: CardPose, aspect = 1.6) {
+  // Portrait screens: cards fill the width, so lift the label clear of the card in front of it.
+  return a.pos.clone().lerp(b.pos, 0.62).add(new THREE.Vector3(0, aspect < 1 ? 1.15 : 0.55, 0));
 }
 
 export { smooth };

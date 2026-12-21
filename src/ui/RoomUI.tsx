@@ -1,5 +1,7 @@
 import { DOORS, cardsFor, type RoomId } from '../lib/content';
+import { useLayoutEffect, useRef } from 'react';
 import { rig } from '../lib/rig';
+import { roomBlock } from '../scene/CameraRig';
 import { goToDoors } from '../lib/store';
 
 const Arrow = ({ dir }: { dir: 'up' | 'down' | 'left' }) => (
@@ -18,7 +20,7 @@ const step = (dir: 1 | -1, n: number) => {
   const k = Math.min(n - 1, Math.max(0, rig.settledCard + dir));
   rig.settledCard = k;
   rig.autoScrollUntil = performance.now() + 1200;
-  window.scrollTo({ top: k * window.innerHeight, behavior: 'smooth' });
+  window.scrollTo({ top: k * roomBlock(), behavior: 'smooth' });
 };
 
 /**
@@ -28,6 +30,20 @@ const step = (dir: 1 | -1, n: number) => {
 export function RoomUI({ room, interactive }: { room: RoomId; interactive: boolean }) {
   const n = cardsFor(room).length;
   const title = DOORS.find((d) => d.id === room)!.label;
+  const block = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const el = block.current;
+    if (!el) return;
+    const measure = () => void (rig.blockH = el.offsetHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      rig.blockH = 0;
+    };
+  }, []);
 
   return (
     <>
@@ -68,7 +84,9 @@ export function RoomUI({ room, interactive }: { room: RoomId; interactive: boole
 
       <div aria-hidden="true">
         {Array.from({ length: n }, (_, i) => (
-          <div key={i} className="h-[100dvh]" />
+          // svh: the small viewport height stays fixed while a phone's address bar slides in and out,
+          // so card positions don't shift mid-scroll.
+          <div key={i} ref={i === 0 ? block : undefined} className="h-[100svh]" />
         ))}
       </div>
     </>

@@ -6,13 +6,16 @@ import { cardsFor, projects, type RoomId } from '../lib/content';
 import { markerBetween, roomPoses } from '../lib/layout';
 import { rig, setRoomPoses } from '../lib/rig';
 import { getState } from '../lib/store';
+import { quality } from '../lib/device';
 import { CardBody } from '../ui/Cards';
+import { setStyle } from './CameraRig';
 import { makeRadialTexture } from './textures';
 
 /** Rough rendered height of each room's cards in CSS px, used to choose how close the drone hovers. */
 const CARD_HEIGHT: Record<RoomId, number> = { tech: 340, projects: 500, contact: 260 };
 
 const glowTex = makeRadialTexture(128, 2.4);
+const mobile = quality().mobile;
 
 export function Room({ room }: { room: RoomId }) {
   const { size } = useThree();
@@ -29,8 +32,8 @@ export function Room({ room }: { room: RoomId }) {
   const glows = useRef<(THREE.MeshBasicMaterial | null)[]>([]);
   const marker = useRef<HTMLDivElement>(null);
   const markerPos = useMemo(
-    () => (gapAfter >= 0 && poses[gapAfter + 1] ? markerBetween(poses[gapAfter], poses[gapAfter + 1]) : null),
-    [poses, gapAfter],
+    () => (gapAfter >= 0 && poses[gapAfter + 1] ? markerBetween(poses[gapAfter], poses[gapAfter + 1], aspect) : null),
+    [poses, gapAfter, aspect],
   );
 
   useFrame(({ clock }, dt) => {
@@ -41,7 +44,8 @@ export function Room({ room }: { room: RoomId }) {
     const reveal = rig.roomReveal;
     cards.forEach((_, k) => {
       const g = groups.current[k];
-      if (g) g.position.y = poses[k].pos.y + Math.sin(t * 0.55 + k * 1.7) * 0.022;
+      // Gentle float on desktop. Phones keep cards still so a resting screen needs no redraws.
+      if (g && !mobile) g.position.y = poses[k].pos.y + Math.sin(t * 0.55 + k * 1.7) * 0.022;
       const delta = k - s;
       // Focused card is fully visible; cards ahead fade with distance; passed cards disappear quickly.
       let vis = delta < 0 ? Math.max(0, 1 + delta * 2.6) : Math.max(0.1, 1 - Math.max(0, delta - 0.2));
@@ -53,11 +57,11 @@ export function Room({ room }: { room: RoomId }) {
       vis *= reveal;
       const el = els.current[k];
       if (el) {
-        el.style.opacity = vis.toFixed(3);
-        el.style.visibility = vis < 0.01 ? 'hidden' : 'visible';
+        setStyle(el, 'opacity', vis.toFixed(2));
+        setStyle(el, 'visibility', vis < 0.01 ? 'hidden' : 'visible');
         const focused = Math.abs(delta) < 0.45 && reveal > 0.9;
-        el.style.pointerEvents = focused ? 'auto' : 'none';
-        el.inert = !focused;
+        setStyle(el, 'pointerEvents', focused ? 'auto' : 'none');
+        if (el.inert === focused) el.inert = !focused;
       }
       const gm = glows.current[k];
       if (gm) gm.opacity = 0.5 * vis;
@@ -66,8 +70,8 @@ export function Room({ room }: { room: RoomId }) {
       const delta = gapAfter + 0.5 - s;
       const ahead = THREE.MathUtils.clamp((rig.camPos.z - markerPos.z - 1.6) / 1.2, 0, 1);
       const o = Math.max(0, 1 - Math.abs(delta) * 0.7) * reveal * ahead;
-      marker.current.style.opacity = o.toFixed(3);
-      marker.current.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+      setStyle(marker.current, 'opacity', o.toFixed(2));
+      setStyle(marker.current, 'visibility', o < 0.01 ? 'hidden' : 'visible');
     }
   });
 
@@ -96,8 +100,8 @@ export function Room({ room }: { room: RoomId }) {
       ))}
 
       {markerPos && (
-        <Html transform distanceFactor={1} position={markerPos}>
-          <div ref={marker} aria-hidden="true" className="text-[84px] font-semibold tracking-[-0.04em] whitespace-nowrap text-lamp/90" style={{ opacity: 0 }}>
+        <Html transform distanceFactor={1} position={markerPos} zIndexRange={[10, 0]}>
+          <div ref={marker} aria-hidden="true" className={`${aspect < 1 ? 'text-[64px]' : 'text-[84px]'} font-semibold tracking-[-0.04em] whitespace-nowrap text-lamp/90`} style={{ opacity: 0 }}>
             Ongoing Stuff
           </div>
         </Html>

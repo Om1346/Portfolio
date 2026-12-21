@@ -1,5 +1,9 @@
 import { useState } from 'react';
 import type { CardSpec } from '../lib/content';
+import { quality } from '../lib/device';
+
+/** Phones get 1040px copies of the project images: sharp at phone size, far less to decode. */
+const phone = typeof window !== 'undefined' && quality().mobile;
 
 /** HTML content of one floating card. Used inside the 3D rooms and in the plain fallback pages. */
 export function CardBody({ card }: { card: CardSpec }) {
@@ -31,8 +35,9 @@ function ProjectCard({ card }: { card: Extract<CardSpec, { kind: 'project' }> })
   return (
     <article className="glass-card overflow-hidden">
       <img
-        src={project.image}
+        src={phone ? project.image.replace(/\.webp$/, '-sm.webp') : project.image}
         alt={`${project.name} website hero`}
+        decoding="async"
         width={1672}
         height={941}
         className="block aspect-[1672/941] w-full object-cover"

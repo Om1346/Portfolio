@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { rig } from '../lib/rig';
+import { isCoarsePointer } from '../lib/device';
 
 /**
  * Liquid-metal cursor trail (landing page only).
@@ -124,7 +125,8 @@ export function LiquidMetalCursor({ disabled }: { disabled?: boolean }) {
 
     let dpr = 1;
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      // Touch screens: render at 1x. The blobs are soft chrome, extra pixels buy little and cost a lot.
+      dpr = Math.min(window.devicePixelRatio || 1, isCoarsePointer() ? 1 : 1.5);
       canvas.width = Math.round(window.innerWidth * dpr);
       canvas.height = Math.round(window.innerHeight * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -173,6 +175,7 @@ export function LiquidMetalCursor({ disabled }: { disabled?: boolean }) {
     let raf = 0;
     let drewLast = false;
     let idleT = 0;
+    let lastOpacity = '';
 
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
@@ -186,7 +189,8 @@ export function LiquidMetalCursor({ disabled }: { disabled?: boolean }) {
         const h = window.innerHeight;
         fade = Math.min(1, Math.max(0, (top - h * 0.25) / (h * 0.5)));
       }
-      canvas.style.opacity = String(fade);
+      const op = fade.toFixed(2);
+      if (op !== lastOpacity) canvas.style.opacity = lastOpacity = op;
 
       // With no real pointer for a while (or on touch screens before a tap), a slow ghost pointer
       // drifts across the hero so the effect is visible without needing a mouse.
@@ -216,20 +220,40 @@ export function LiquidMetalCursor({ disabled }: { disabled?: boolean }) {
       }
 
       const H = window.innerHeight;
+      let x0 = Infinity;
+      let y0 = Infinity;
+      let x1 = -Infinity;
+      let y1 = -Infinity;
       blobs.forEach((b, i) => {
         const l = b.life;
         const grow = Math.min(1, (1 - l) * 6 + 0.35); // swell quickly, then...
         const shrink = Math.pow(l, 0.55); // ...pull in like a drying bead
-        pts[i * 3] = b.x * dpr;
-        pts[i * 3 + 1] = (H - b.y) * dpr;
-        pts[i * 3 + 2] = b.r0 * grow * shrink * dpr;
+        const px = b.x * dpr;
+        const py = (H - b.y) * dpr;
+        const r = b.r0 * grow * shrink * dpr;
+        pts[i * 3] = px;
+        pts[i * 3 + 1] = py;
+        pts[i * 3 + 2] = r;
+        x0 = Math.min(x0, px - r);
+        x1 = Math.max(x1, px + r);
+        y0 = Math.min(y0, py - r);
+        y1 = Math.max(y1, py + r);
       });
       gl.uniform3fv(uPts, pts);
       gl.uniform1i(uCount, blobs.length);
       gl.uniform1f(uFade, 1);
+      gl.disable(gl.SCISSOR_TEST);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
+      // Only shade the pixels the blobs can reach (plus a little for the antialiased rim),
+      // instead of every pixel on the screen.
+      const pad = 4;
+      const sx = Math.max(0, Math.floor(x0 - pad));
+      const sy = Math.max(0, Math.floor(y0 - pad));
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(sx, sy, Math.max(0, Math.ceil(x1 + pad) - sx), Math.max(0, Math.ceil(y1 + pad) - sy));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.disable(gl.SCISSOR_TEST);
       drewLast = true;
     };
     raf = requestAnimationFrame(frame);

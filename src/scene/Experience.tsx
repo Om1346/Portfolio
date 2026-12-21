@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
+import gsap from 'gsap';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { FOV } from '../lib/layout';
@@ -29,6 +30,36 @@ function Environment() {
   return null;
 }
 
+/**
+ * Phones: draw a frame only when something changes (scroll, touch, resize, a running GSAP tween such as
+ * a door opening or the drone flight). CameraRig asks for more frames while the camera is still settling.
+ * A still screen then costs nothing, which keeps scrolling smooth and the phone cool.
+ */
+function RenderOnDemand() {
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    const kick = () => invalidate();
+    const opts = { passive: true } as const;
+    window.addEventListener('scroll', kick, opts);
+    window.addEventListener('resize', kick, opts);
+    window.addEventListener('touchmove', kick, opts);
+    window.addEventListener('pointerdown', kick, opts);
+    const tick = () => {
+      if (gsap.globalTimeline.getChildren(true, true, false).some((t) => t.isActive())) invalidate();
+    };
+    gsap.ticker.add(tick);
+    invalidate();
+    return () => {
+      window.removeEventListener('scroll', kick);
+      window.removeEventListener('resize', kick);
+      window.removeEventListener('touchmove', kick);
+      window.removeEventListener('pointerdown', kick);
+      gsap.ticker.remove(tick);
+    };
+  }, [invalidate]);
+  return null;
+}
+
 export function Experience({ reduced }: { reduced: boolean }) {
   const { mode, room, staticRooms } = useAppState();
   const q = useMemo(quality, []);
@@ -51,7 +82,7 @@ export function Experience({ reduced }: { reduced: boolean }) {
       style={{ zIndex: mode === 'landing' ? -1 : 0, visibility: staticRooms && room ? 'hidden' : 'visible' }}
     >
       <Canvas
-        frameloop={active ? 'always' : 'never'}
+        frameloop={!active ? 'never' : q.mobile ? 'demand' : 'always'}
         dpr={q.dpr}
         camera={{ fov: FOV, near: 0.05, far: 60, position: [0, 2.5, 12] }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
@@ -65,6 +96,7 @@ export function Experience({ reduced }: { reduced: boolean }) {
         }}
       >
         <Environment />
+        {q.mobile && <RenderOnDemand />}
         <CameraRig reduced={reduced} />
         <Hall />
         <Dust count={q.dust} />

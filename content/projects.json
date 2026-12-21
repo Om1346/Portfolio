@@ -23,16 +23,16 @@
       "summary": "A personal AI assistant I built for myself.",
       "kind": "Personal AI assistant",
       "image": "/projects/mia-ai.webp"
-    }
-  ],
-  "ongoing": [
+    },
     {
       "id": "lument",
       "name": "Lument",
-      "summary": "An animated website for a clothing brand.",
+      "summary": "An animated website I built for Lument, a clothing brand.",
       "kind": "Animated website for a client brand",
       "image": "/projects/lument.webp"
-    },
+    }
+  ],
+  "ongoing": [
     {
       "id": "quantix-ai",
       "name": "Quantix AI",

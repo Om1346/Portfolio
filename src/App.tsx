@@ -107,7 +107,7 @@ export default function App() {
               id="door-hall"
               ref={(el) => void (rig.hallEl = el)}
               aria-label="Three doors"
-              className={webgl ? 'h-[210dvh]' : ''}
+              className={webgl ? 'h-[210svh]' : ''}
             >
               {!webgl && <FallbackDoors />}
             </section>

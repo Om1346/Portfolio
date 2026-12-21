@@ -32,6 +32,8 @@ export const rig = {
   /** Card the drone last came to rest at. */
   settledCard: 0,
   autoScrollUntil: 0,
+  /** Measured height of one room scroll block in px (0 until measured). */
+  blockH: 0,
   /** 0..1 fade for the room's cards while flying in/out. */
   roomReveal: 0,
   poses: [] as CardPose[],
