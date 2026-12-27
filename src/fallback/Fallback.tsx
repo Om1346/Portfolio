@@ -9,13 +9,6 @@ import { CardBody } from '../ui/Cards';
 export function FallbackRoom({ room }: { room: RoomId }) {
   const door = DOORS.find((d) => d.id === room)!;
   const cards = cardsFor(room);
-  const ongoing = cards.filter((c) => c.kind === 'project' && c.status === 'Ongoing');
-  const groups = ongoing.length
-    ? [
-        { title: null, cards: cards.filter((c) => !ongoing.includes(c)) },
-        { title: 'Ongoing Stuff', cards: ongoing },
-      ]
-    : [{ title: null, cards }];
   return (
     <main className="mx-auto min-h-[100dvh] max-w-[1400px] px-5 pt-6 pb-24 sm:px-10">
       <button
@@ -26,16 +19,11 @@ export function FallbackRoom({ room }: { room: RoomId }) {
         Back to the doors
       </button>
       <h1 className="mt-14 text-[clamp(2.2rem,6vw,4.5rem)] leading-none font-semibold tracking-[-0.04em]">{door.label}</h1>
-      {groups.map((g) => (
-        <section key={g.title ?? 'all'} className="mt-14">
-          {g.title && <h2 className="mb-6 text-[clamp(1.5rem,3vw,2.2rem)] font-semibold tracking-[-0.03em]">{g.title}</h2>}
-          <div className="grid gap-6 md:grid-cols-2 [&_.glass-card]:w-full">
-            {g.cards.map((c) => (
-              <CardBody key={c.key} card={c} />
-            ))}
-          </div>
-        </section>
-      ))}
+      <div className="mt-14 grid gap-6 md:grid-cols-2 [&_.glass-card]:w-full">
+        {cards.map((c) => (
+          <CardBody key={c.key} card={c} />
+        ))}
+      </div>
     </main>
   );
 }

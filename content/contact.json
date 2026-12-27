@@ -3,6 +3,18 @@
   "location": "India",
   "channels": [
     {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "value": "+91 73851 12190",
+      "href": "https://wa.me/917385112190"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "value": "@omk0109",
+      "href": "https://instagram.com/omk0109"
+    },
+    {
       "id": "email",
       "label": "Email",
       "value": "omkasar.0109@gmail.com",

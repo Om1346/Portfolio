@@ -1,16 +1,20 @@
 import projectsJson from '../../content/projects.json';
 import techJson from '../../content/tech.json';
 import contactJson from '../../content/contact.json';
+import homeJson from '../../content/home.json';
 
 export type RoomId = 'tech' | 'projects' | 'contact';
 
 export interface Project {
   id: string;
   name: string;
+  label: string;
   summary: string;
-  kind: string;
   image: string;
-  link?: string;
+  /** Base path of a clip in /public/videos, or null for image only. */
+  video: string | null;
+  /** null hides the "View live site" button. */
+  link: string | null;
 }
 
 export interface ContactChannel {
@@ -20,10 +24,9 @@ export interface ContactChannel {
   href: string | null;
 }
 
-export const projects = {
-  completed: projectsJson.completed as Project[],
-  ongoing: projectsJson.ongoing as Project[],
-};
+export const projects = projectsJson.projects as Project[];
+
+export const home = homeJson;
 
 export const tech = techJson;
 
@@ -34,14 +37,14 @@ export const contactChannels = (contactJson.channels as ContactChannel[]).filter
 
 export const DOORS: { id: RoomId; label: string; title: string }[] = [
   { id: 'tech', label: 'My tech knowledge', title: 'Tech knowledge' },
-  { id: 'projects', label: 'My real projects', title: 'Real projects' },
+  { id: 'projects', label: 'My work', title: 'My work' },
   { id: 'contact', label: 'My contact information', title: 'Contact' },
 ];
 
 /** One entry per floating card, in the order the drone visits them. */
 export type CardSpec =
   | { kind: 'tech'; key: string; title: string; text?: string; items?: string[] }
-  | { kind: 'project'; key: string; project: Project; status: 'Completed' | 'Ongoing' }
+  | { kind: 'project'; key: string; project: Project }
   | { kind: 'contact'; key: string; channel: ContactChannel & { value: string; href: string } };
 
 export function cardsFor(room: RoomId): CardSpec[] {
@@ -80,10 +83,7 @@ export function cardsFor(room: RoomId): CardSpec[] {
     ];
   }
   if (room === 'projects') {
-    return [
-      ...projects.completed.map((p) => ({ kind: 'project' as const, key: p.id, project: p, status: 'Completed' as const })),
-      ...projects.ongoing.map((p) => ({ kind: 'project' as const, key: p.id, project: p, status: 'Ongoing' as const })),
-    ];
+    return projects.map((p) => ({ kind: 'project' as const, key: p.id, project: p }));
   }
   return contactChannels.map((c) => ({ kind: 'contact' as const, key: c.id, channel: c }));
 }

@@ -1,0 +1,34 @@
+{
+  "_note": "Homepage copy. Hero text as written by Om.",
+  "hero": {
+    "headline": [
+      "I build animated websites",
+      "that make brands look premium."
+    ],
+    "subtext": "For product brands and local businesses. Design, animation and launch.",
+    "whatsapp": "https://wa.me/917385112190"
+  },
+  "process": [
+    {
+      "title": "Plan",
+      "text": "We agree on the goal, the pages and what visitors should do."
+    },
+    {
+      "title": "Design",
+      "text": "I shape the look, the layout and the motion around your brand."
+    },
+    {
+      "title": "Build",
+      "text": "I turn the design into an animated site for phone and desktop."
+    },
+    {
+      "title": "Launch",
+      "text": "I test the site, then put it live."
+    }
+  ],
+  "about": {
+    "lead": "I'm Om, an 18-year-old developer",
+    "rest": "who builds websites that move.",
+    "text": "I'm a student focused on animated frontends: GSAP, interactive web experiences and creative UI. I also work with AI and machine learning, and I learn by building real projects."
+  }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { Hero, Focus, WhyVibeCoding } from './landing/Landing';
+import { Hero, HowItWorks, About } from './landing/Landing';
+import { Work } from './landing/Work';
 import { LiquidMetalCursor } from './landing/LiquidMetalCursor';
 import { Experience } from './scene/Experience';
 import { DoorOverlay } from './ui/DoorOverlay';
@@ -101,8 +102,9 @@ export default function App() {
           {mode === 'landing' && <LiquidMetalCursor disabled={reduced} />}
           <main>
             <Hero />
-            <Focus />
-            <WhyVibeCoding />
+            <Work />
+            <HowItWorks />
+            <About />
             <section
               id="door-hall"
               ref={(el) => void (rig.hallEl = el)}

@@ -31,12 +31,12 @@ function TechCard({ card }: { card: Extract<CardSpec, { kind: 'tech' }> }) {
 }
 
 function ProjectCard({ card }: { card: Extract<CardSpec, { kind: 'project' }> }) {
-  const { project, status } = card;
+  const { project } = card;
   return (
     <article className="glass-card overflow-hidden">
       <img
         src={phone ? project.image.replace(/\.webp$/, '-sm.webp') : project.image}
-        alt={`${project.name} website hero`}
+        alt={`${project.name} preview`}
         decoding="async"
         width={1672}
         height={941}
@@ -46,7 +46,7 @@ function ProjectCard({ card }: { card: Extract<CardSpec, { kind: 'project' }> })
       <div className="p-7">
         <div className="flex items-baseline justify-between gap-4">
           <h3 className="text-[26px] leading-tight font-semibold tracking-[-0.02em]">{project.name}</h3>
-          <span className={`shrink-0 text-sm ${status === 'Ongoing' ? 'text-lamp' : 'text-muted'}`}>{status}</span>
+          <span className="shrink-0 text-sm text-muted">{project.label}</span>
         </div>
         <p className="mt-2 text-[16px] leading-relaxed text-ink/75">{project.summary}</p>
         {project.link && (
@@ -54,9 +54,9 @@ function ProjectCard({ card }: { card: Extract<CardSpec, { kind: 'project' }> })
             href={project.link}
             target="_blank"
             rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-2 text-[15px] font-medium text-lamp hover:underline"
+            className="mt-5 inline-flex rounded-full bg-ink px-5 py-2.5 text-[15px] font-medium text-bg transition-transform active:scale-[0.98]"
           >
-            Visit project
+            View live site
           </a>
         )}
       </div>
@@ -64,11 +64,14 @@ function ProjectCard({ card }: { card: Extract<CardSpec, { kind: 'project' }> })
   );
 }
 
+const ACTIONS: Record<string, string> = { whatsapp: 'Start a project', email: 'Send an email', phone: 'Call' };
+
 function ContactCard({ card }: { card: Extract<CardSpec, { kind: 'contact' }> }) {
   const { channel } = card;
   const [copied, setCopied] = useState(false);
   const external = channel.href.startsWith('http');
-  const action = channel.id === 'email' ? 'Send an email' : channel.id === 'phone' ? 'Call' : 'Open profile';
+  const action = ACTIONS[channel.id] ?? 'Open profile';
+  const isNumber = channel.id === 'phone' || channel.id === 'whatsapp';
 
   const copy = async () => {
     try {
@@ -83,7 +86,7 @@ function ContactCard({ card }: { card: Extract<CardSpec, { kind: 'contact' }> })
   return (
     <article className="glass-card p-8">
       <h3 className="text-base text-muted">{channel.label}</h3>
-      <p className={`mt-2 text-[30px] leading-tight font-semibold tracking-[-0.02em] break-all select-text ${channel.id === 'phone' ? 'font-mono tracking-normal' : ''}`}>
+      <p className={`mt-2 text-[clamp(1.35rem,6.4vw,30px)] leading-tight font-semibold select-text ${isNumber ? 'font-mono tracking-normal whitespace-nowrap' : 'tracking-[-0.02em] break-all'}`}>
         {channel.value}
       </p>
       <div className="mt-7 flex flex-wrap gap-3">

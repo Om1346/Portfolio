@@ -61,24 +61,5 @@
       }
     ]
   },
-  "approach": "Hands-on: experimenting with AI architectures and building projects rather than only studying theory.",
-  "whyVibeCoding": {
-    "_note": "Written from Om's stated facts and approved by Om as final copy (2026-12-19).",
-    "title": "Why I chose vibe coding",
-    "statement": "I want to build things people actually use. Working with AI coding agents gets me from an idea to a working product faster, so more of my time goes into what matters: how it looks, how it moves and whether it really works.",
-    "reasons": [
-      {
-        "title": "Ideas turn into prototypes fast",
-        "text": "I can try an idea, see it running and change direction early, instead of spending days on setup and boilerplate."
-      },
-      {
-        "title": "I learn by building",
-        "text": "Every project teaches me something theory alone would not. Shipping real work is how I get better."
-      },
-      {
-        "title": "The agent writes code, I make the calls",
-        "text": "I decide the design, the motion and the structure, and I check what the agent produces. The judgement stays mine."
-      }
-    ]
-  }
+  "approach": "Hands-on: experimenting with AI architectures and building projects rather than only studying theory."
 }

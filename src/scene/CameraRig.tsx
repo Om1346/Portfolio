@@ -55,9 +55,10 @@ export function CameraRig({ reduced }: { reduced: boolean }) {
     } else {
       if (rig.hallEl) {
         const r = rig.hallEl.getBoundingClientRect();
-        rig.hallP = reduced ? 1 : THREE.MathUtils.clamp((window.innerHeight - r.top) / r.height, 0, 1);
+        rig.hallP = THREE.MathUtils.clamp((window.innerHeight - r.top) / r.height, 0, 1);
       }
-      hallPose(rig.hallP, aspect, pos, look);
+      // Reduced motion: the camera stays put; hallP still tells the door labels when to show.
+      hallPose(reduced ? 1 : rig.hallP, aspect, pos, look);
     }
 
     camera.position.copy(pos);

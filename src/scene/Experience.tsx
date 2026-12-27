@@ -10,7 +10,7 @@ import { useAppState } from '../lib/store';
 import { Hall } from './Hall';
 import { Room } from './Room';
 import { Dust } from './Dust';
-import { CameraRig } from './CameraRig';
+import { CameraRig, setStyle } from './CameraRig';
 
 const BG = '#0b0908';
 
@@ -68,13 +68,24 @@ export function Experience({ reduced }: { reduced: boolean }) {
   const [hallNear, setHallNear] = useState(false);
   useEffect(() => {
     const el = rig.hallEl;
-    if (!el) return;
+    if (!el) {
+      setHallNear(false);
+      return;
+    }
     const io = new IntersectionObserver(([e]) => setHallNear(e.isIntersecting), { rootMargin: '60% 0px' });
     io.observe(el);
     return () => io.disconnect();
-  }, [mode]);
+  }, [mode, room]); // static rooms replace the page, so the hall element is new after coming back
   const active = mode !== 'landing' || hallNear;
   const showRoom = room && !staticRooms;
+
+  // Rendering stops away from the hall, so a fast jump up the page could leave the door labels showing.
+  useEffect(() => {
+    if (!active && rig.overlayEl) {
+      setStyle(rig.overlayEl, 'opacity', '0');
+      setStyle(rig.overlayEl, 'visibility', 'hidden');
+    }
+  }, [active]);
 
   return (
     <div

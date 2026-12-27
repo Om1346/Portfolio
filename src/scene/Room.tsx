@@ -2,8 +2,8 @@ import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { cardsFor, projects, type RoomId } from '../lib/content';
-import { markerBetween, roomPoses } from '../lib/layout';
+import { cardsFor, type RoomId } from '../lib/content';
+import { roomPoses } from '../lib/layout';
 import { rig, setRoomPoses } from '../lib/rig';
 import { getState } from '../lib/store';
 import { quality } from '../lib/device';
@@ -21,8 +21,7 @@ export function Room({ room }: { room: RoomId }) {
   const { size } = useThree();
   const aspect = size.width / size.height;
   const cards = useMemo(() => cardsFor(room), [room]);
-  const gapAfter = room === 'projects' ? projects.completed.length - 1 : -1;
-  const poses = useMemo(() => roomPoses(room, cards.length, aspect, CARD_HEIGHT[room], gapAfter), [room, cards.length, aspect, gapAfter]);
+  const poses = useMemo(() => roomPoses(room, cards.length, aspect, CARD_HEIGHT[room]), [room, cards.length, aspect]);
 
   // Register the drone path before the first frame of the flight is computed.
   useLayoutEffect(() => setRoomPoses(poses, room), [poses, room]);
@@ -30,11 +29,6 @@ export function Room({ room }: { room: RoomId }) {
   const groups = useRef<(THREE.Group | null)[]>([]);
   const els = useRef<(HTMLDivElement | null)[]>([]);
   const glows = useRef<(THREE.MeshBasicMaterial | null)[]>([]);
-  const marker = useRef<HTMLDivElement>(null);
-  const markerPos = useMemo(
-    () => (gapAfter >= 0 && poses[gapAfter + 1] ? markerBetween(poses[gapAfter], poses[gapAfter + 1], aspect) : null),
-    [poses, gapAfter, aspect],
-  );
 
   useFrame(({ clock }, dt) => {
     const t = clock.elapsedTime;
@@ -66,13 +60,6 @@ export function Room({ room }: { room: RoomId }) {
       const gm = glows.current[k];
       if (gm) gm.opacity = 0.5 * vis;
     });
-    if (marker.current && markerPos) {
-      const delta = gapAfter + 0.5 - s;
-      const ahead = THREE.MathUtils.clamp((rig.camPos.z - markerPos.z - 1.6) / 1.2, 0, 1);
-      const o = Math.max(0, 1 - Math.abs(delta) * 0.7) * reveal * ahead;
-      setStyle(marker.current, 'opacity', o.toFixed(2));
-      setStyle(marker.current, 'visibility', o < 0.01 ? 'hidden' : 'visible');
-    }
   });
 
   return (
@@ -91,21 +78,14 @@ export function Room({ room }: { room: RoomId }) {
               toneMapped={false}
             />
           </mesh>
-          <Html transform distanceFactor={1} zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
+          {/* Fixed stacking: a nearer card always sits above the ones behind it. */}
+          <Html transform distanceFactor={1} zIndexRange={[cards.length - k, cards.length - k]} style={{ pointerEvents: 'none' }}>
             <div ref={(el) => void (els.current[k] = el)} style={{ opacity: 0 }}>
               <CardBody card={card} />
             </div>
           </Html>
         </group>
       ))}
-
-      {markerPos && (
-        <Html transform distanceFactor={1} position={markerPos} zIndexRange={[10, 0]}>
-          <div ref={marker} aria-hidden="true" className={`${aspect < 1 ? 'text-[64px]' : 'text-[84px]'} font-semibold tracking-[-0.04em] whitespace-nowrap text-lamp/90`} style={{ opacity: 0 }}>
-            Ongoing Stuff
-          </div>
-        </Html>
-      )}
     </group>
   );
 }

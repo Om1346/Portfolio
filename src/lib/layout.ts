@@ -62,16 +62,14 @@ export function cardDistance(aspect: number, cardHeightPx: number) {
 /**
  * Card poses for a room. Cards weave left/right and up/down as they go deeper,
  * so the drone turns and banks slightly between them instead of moving in a straight line.
- * `gapAfter` adds extra depth after an index (e.g. between completed and ongoing projects).
  */
-export function roomPoses(room: RoomId, count: number, aspect: number, cardHeightPx: number, gapAfter = -1): CardPose[] {
+export function roomPoses(room: RoomId, count: number, aspect: number, cardHeightPx: number): CardPose[] {
   const x0 = DOOR_X[room];
   const d = cardDistance(aspect, cardHeightPx);
   const poses: CardPose[] = [];
   let z = -2.4 - d * 0.4;
   for (let k = 0; k < count; k++) {
     if (k > 0) z -= 3.1;
-    if (k > 0 && k - 1 === gapAfter) z -= 1.8;
     const offX = OFF_X[k % OFF_X.length] * Math.min(1, aspect);
     const pos = new THREE.Vector3(x0 + offX, 1.3 + OFF_Y[k % OFF_Y.length], z);
     const rotY = -offX * 0.28;
@@ -79,12 +77,6 @@ export function roomPoses(room: RoomId, count: number, aspect: number, cardHeigh
     poses.push({ pos, rotY, stop });
   }
   return poses;
-}
-
-/** Midpoint marker position between two card groups (used for the "Ongoing" label). */
-export function markerBetween(a: CardPose, b: CardPose, aspect = 1.6) {
-  // Portrait screens: cards fill the width, so lift the label clear of the card in front of it.
-  return a.pos.clone().lerp(b.pos, 0.62).add(new THREE.Vector3(0, aspect < 1 ? 1.15 : 0.55, 0));
 }
 
 export { smooth };
