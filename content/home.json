@@ -2,11 +2,15 @@
   "_note": "Homepage copy. Hero text as written by Om.",
   "hero": {
     "headline": [
-      "I build animated websites",
-      "that make brands look premium."
+      "I make people stop and look.",
+      "My AI answers what they ask next."
     ],
-    "subtext": "For product brands and local businesses. Design, animation and launch.",
+    "subtext": "I'm Om. I design and build animated websites, then add an AI assistant that answers customers from your own business info. You work directly with me, from first idea to launch.",
     "whatsapp": "https://wa.me/917385112190"
+  },
+  "ai": {
+    "title": "AI that knows your business",
+    "text": "I build RAG assistants that find answers in your products, prices and policies, then test them on real customer questions before launch."
   },
   "process": [
     {

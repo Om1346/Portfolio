@@ -45,7 +45,7 @@ export function Hero() {
         </header>
 
         <div className="my-auto pt-12 pb-8">
-          <h1 className="text-[clamp(2.6rem,6.3vw,5.8rem)] leading-[1] font-semibold tracking-[-0.045em]">
+          <h1 className="text-[min(9.4vw,2.6rem)] sm:text-[clamp(2.4rem,5.8vw,5.3rem)] leading-[1] font-semibold tracking-[-0.045em]">
             {headline.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.14em] not-last:-mb-[0.1em]">
                 <span className={`block ${i > 0 ? 'text-muted' : ''}`} data-rise>
@@ -54,10 +54,10 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-[38ch] text-lg leading-relaxed text-ink/85 sm:text-xl" data-fade>
+          <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-pretty text-ink/85 sm:text-lg md:text-xl" data-fade>
             {subtext}
           </p>
-          <div className="mt-10 flex flex-wrap gap-3" data-fade>
+          <div className="mt-8 flex flex-wrap gap-3 sm:mt-10" data-fade>
             <a
               href={whatsapp}
               target="_blank"
@@ -74,6 +74,54 @@ export function Hero() {
               See my work
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The answer lights up word by word at reading pace, following the scroll both ways. */
+export function BusinessAI() {
+  const ref = useRef<HTMLElement>(null);
+  const { title, text } = home.ai;
+
+  useEffect(() => {
+    if (prefersReducedMotion() || !ref.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '[data-word]',
+        { opacity: 0.2 },
+        {
+          opacity: 1,
+          ease: 'none',
+          stagger: 0.12,
+          scrollTrigger: { trigger: '[data-statement]', start: 'top 82%', end: 'bottom 55%', scrub: 0.6 },
+        },
+      );
+    }, ref);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section ref={ref} aria-labelledby="ai-title">
+      <div className="bg-bg">
+        <div className="relative z-[1] mx-auto max-w-[1400px] px-5 py-20 sm:px-10 md:py-28">
+          <h2
+            id="ai-title"
+            className="text-[clamp(2.2rem,5vw,4.2rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance"
+          >
+            {title}
+          </h2>
+          <p
+            data-statement
+            className="mt-8 max-w-[36ch] text-[clamp(1.35rem,2.6vw,2.2rem)] leading-[1.3] font-medium tracking-[-0.02em] md:mt-10"
+          >
+            {text.split(' ').map((w, i) => (
+              <span key={i} data-word>
+                {w}{' '}
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </section>

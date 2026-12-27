@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { Hero, HowItWorks, About } from './landing/Landing';
+import { Hero, BusinessAI, HowItWorks, About } from './landing/Landing';
 import { Work } from './landing/Work';
 import { LiquidMetalCursor } from './landing/LiquidMetalCursor';
 import { Experience } from './scene/Experience';
@@ -103,6 +103,7 @@ export default function App() {
           <main>
             <Hero />
             <Work />
+            <BusinessAI />
             <HowItWorks />
             <About />
             <section
